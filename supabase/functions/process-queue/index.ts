@@ -14,14 +14,16 @@ Regeln:
 - Erfinde keine Fakten. Maximal ca. 700 Wörter.`;
 
 Deno.serve(async (req) => {
-  const auth = req.headers.get("Authorization") ?? "";
+  const token = (req.headers.get("Authorization") ?? "").replace(/^Bearer\s+/i, "");
   const serviceKey = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!;
-  const cronSecret = Deno.env.get("CRON_SECRET");
-  if (auth !== `Bearer ${serviceKey}` && (!cronSecret || auth !== `Bearer ${cronSecret}`)) {
-    return new Response("unauthorized", { status: 401 });
-  }
-
   const db = createClient(Deno.env.get("SUPABASE_URL")!, serviceKey);
+
+  // Nur der Cron-Job (Secret aus dem Vault) oder der Service-Key dürfen auslösen
+  if (!token) return new Response("unauthorized", { status: 401 });
+  if (token !== serviceKey) {
+    const { data: ok } = await db.rpc("check_cron_secret", { p_secret: token });
+    if (ok !== true) return new Response("unauthorized", { status: 401 });
+  }
 
   // Hängengebliebene Einträge (> 15 Min. in Bearbeitung) zurücksetzen
   await db
