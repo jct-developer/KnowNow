@@ -1,0 +1,14 @@
+node_modules
+.next
+out
+.vercel
+.env
+.env*.local
+*.tsbuildinfo
+next-env.d.ts
+public/pdf.worker.min.mjs
+CustomAssets
+.claude
+supabase/.temp
+.DS_Store
+Thumbs.db

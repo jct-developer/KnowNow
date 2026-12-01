@@ -1,0 +1,104 @@
+@import "tailwindcss";
+
+@theme {
+  --color-brand-50: #eef5ff;
+  --color-brand-100: #d9e8ff;
+  --color-brand-200: #b6d2ff;
+  --color-brand-300: #85b4fd;
+  --color-brand-400: #538ffa;
+  --color-brand-500: #2f7bf5;
+  --color-brand-600: #1f62e0;
+  --color-brand-700: #1b4fb5;
+  --color-ink: #16233d;
+  --color-muted: #6b7a93;
+  --color-line: #e6ecf5;
+  --color-canvas: #f6f9fe;
+  --color-sun: #ffc83d;
+  --font-sans: "Nunito Variable", ui-sans-serif, system-ui, sans-serif;
+  --radius-card: 1.25rem;
+}
+
+html {
+  -webkit-tap-highlight-color: transparent;
+}
+body {
+  @apply bg-canvas text-ink antialiased;
+}
+
+@layer components {
+/* Duolingo-artige Buttons mit „Kante“ */
+.btn {
+  @apply inline-flex items-center justify-center gap-2 rounded-2xl px-5 py-3 font-extrabold transition-all select-none disabled:opacity-50 disabled:pointer-events-none;
+}
+.btn-primary {
+  @apply bg-brand-500 text-white shadow-[0_4px_0_var(--color-brand-700)] hover:bg-brand-400 active:translate-y-[3px] active:shadow-[0_1px_0_var(--color-brand-700)];
+}
+.btn-ghost {
+  @apply bg-white text-ink border-2 border-line shadow-[0_3px_0_var(--color-line)] hover:bg-brand-50 active:translate-y-[2px] active:shadow-none;
+}
+.btn-sm {
+  @apply px-3.5 py-2 text-sm rounded-xl;
+}
+.card {
+  @apply bg-white rounded-[var(--radius-card)] border-2 border-line;
+}
+.input {
+  @apply w-full rounded-2xl border-2 border-line bg-white px-4 py-3 font-semibold outline-none transition focus:border-brand-400 placeholder:text-muted/70 placeholder:font-medium;
+}
+.label {
+  @apply mb-1.5 block text-sm font-extrabold text-ink;
+}
+.chip {
+  @apply inline-flex items-center gap-1.5 rounded-full border-2 border-line bg-white px-3.5 py-1.5 text-sm font-bold whitespace-nowrap transition;
+}
+.chip-active {
+  @apply border-brand-500 bg-brand-500 text-white;
+}
+}
+
+.glass {
+  background: rgba(255, 255, 255, 0.72);
+  backdrop-filter: saturate(180%) blur(20px);
+  -webkit-backdrop-filter: saturate(180%) blur(20px);
+}
+.top-rated {
+  box-shadow: 0 0 0 3px var(--color-sun), 0 8px 24px -8px rgb(255 200 61 / 0.6);
+  border-color: transparent;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  scrollbar-width: none;
+}
+
+/* Lernzettel-Typografie */
+.prose-note {
+  @apply text-[15.5px] leading-relaxed;
+}
+.prose-note h1 { @apply text-2xl font-black mt-2 mb-3; }
+.prose-note h2 { @apply text-lg font-extrabold mt-6 mb-2 text-brand-700; }
+.prose-note h3 { @apply font-extrabold mt-4 mb-1.5; }
+.prose-note p { @apply my-2.5; }
+.prose-note ul { @apply list-disc pl-5 my-2 space-y-1; }
+.prose-note ol { @apply list-decimal pl-5 my-2 space-y-1; }
+.prose-note strong { @apply font-extrabold text-ink; }
+.prose-note code { @apply rounded bg-brand-50 px-1.5 py-0.5 text-[0.9em]; }
+.prose-note blockquote { @apply border-l-4 border-brand-300 bg-brand-50 rounded-r-xl px-4 py-2 my-3; }
+.prose-note table { @apply w-full my-3 text-sm border-collapse; }
+.prose-note th { @apply bg-brand-50 font-extrabold text-left; }
+.prose-note th, .prose-note td { @apply border border-line px-3 py-1.5; }
+.prose-note .katex-display { @apply overflow-x-auto overflow-y-hidden py-1; }
+
+@media print {
+  .no-print { display: none !important; }
+  body { background: white; }
+  .print-area { border: none !important; box-shadow: none !important; }
+}
+
+.safe-bottom { padding-bottom: env(safe-area-inset-bottom); }
+.pb-nav { padding-bottom: calc(6rem + env(safe-area-inset-bottom)); }
+@media (min-width: 768px) { .pb-nav { padding-bottom: 3rem; } }
+
+@keyframes kn-fade { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+.kn-fade { animation: kn-fade .35s ease; }
